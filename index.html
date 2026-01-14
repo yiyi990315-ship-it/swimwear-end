@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="hb-loaded" data-hb-chrome-ext-installed="2.0.26"><plasmo-csui id="huaban-pin-shadow"></plasmo-csui><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keep 泳装系列深度品牌定位报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;family=Noto+Serif+SC:wght@700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root { --keep-blue: #2563eb; --bg-main: #fcfcfc; }
+        body { font-family: 'Inter', 'PingFang SC', sans-serif; background-color: var(--bg-main); color: #1a1a1a; scroll-behavior: smooth; }
+        .serif { font-family: 'Noto Serif SC', serif; }
+        .editable:hover { outline: 2px dashed var(--keep-blue); outline-offset: 4px; cursor: text; }
+        .editable:focus { outline: 2px solid var(--keep-blue); background: #fff; padding: 2px 4px; border-radius: 4px; }
+        .card { background: white; border: 1px solid #efefef; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card:hover { transform: translateY(-4px); border-color: #d1d1d1; box-shadow: 0 15px 35px rgba(0,0,0,0.03); }
+        .glass-nav { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+        .data-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: #94a3b8; }
+        #save-indicator { position: fixed; bottom: 24px; right: 24px; background: #000; color: #fff; font-size: 12px; padding: 10px 20px; border-radius: 99px; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
+        .accent-border { border-left: 3px solid var(--keep-blue); padding-left: 1rem; }
+        
+        .strategy-table th { background: #f9fafb; font-size: 11px; text-transform: uppercase; color: #6b7280; padding: 12px; text-align: left; }
+        .strategy-table td { padding: 16px 12px; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+
+        /* 交互坐标轴样式 */
+        .chart-area { position: relative; width: 100%; height: 280px; background: #fafafa; border-radius: 12px; overflow: hidden; }
+        .axis-h { position: absolute; top: 50%; left: 10%; right: 10%; height: 1px; background: #e5e7eb; }
+        .axis-v { position: absolute; left: 50%; top: 10%; bottom: 10%; width: 1px; background: #e5e7eb; }
+        .axis-label { position: absolute; font-size: 10px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+        .movable-point { 
+            position: absolute; width: 14px; height: 14px; background: var(--keep-blue); 
+            border-radius: 50%; cursor: move; z-index: 20;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            transform: translate(-50%, -50%);
+        }
+        .movable-point::after { content: 'KEEP'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 900; color: var(--keep-blue); }
+        
+        /* 新增样式：标签页切换 */
+        .tab-button { padding: 8px 16px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; border: 1px solid transparent; }
+        .tab-button.active { background: var(--keep-blue); color: white; }
+        .tab-button:not(.active) { background: #f3f4f6; color: #6b7280; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* 消费者画像卡片 */
+        .persona-card { border-left: 4px solid var(--keep-blue); }
+        .persona-card.male { border-left-color: #6b7280; }
+        .persona-card.kids { border-left-color: #10b981; }
+        
+        /* 价值定位表格 */
+        .value-table { width: 100%; border-collapse: collapse; }
+        .value-table th, .value-table td { padding: 12px; text-align: left; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+        .value-table th { background: #f9fafb; font-weight: 700; }
+        
+        /* 产品线卡片 */
+        .product-line-card { position: relative; overflow: hidden; }
+        .product-line-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--keep-blue), transparent); }
+        
+        /* 竞争对标 */
+        .competitor-item { padding: 16px; border-radius: 8px; background: #f9fafb; border: 1px solid #e5e7eb; }
+        .competitor-item.keep { background: #eff6ff; border-color: var(--keep-blue); }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.top-0{top:0px}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-4{right:1rem}.top-1\/2{top:50%}.top-4{top:1rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-32{margin-bottom:8rem}.mb-48{margin-bottom:12rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-2{margin-top:0.5rem}.mb-16{margin-bottom:4rem}.mt-8{margin-top:2rem}.mb-24{margin-bottom:6rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-12{margin-top:3rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.h-20{height:5rem}.h-4{height:1rem}.h-3{height:0.75rem}.h-full{height:100%}.h-1{height:0.25rem}.w-\[1px\]{width:1px}.w-full{width:100%}.w-32{width:8rem}.w-\[55\%\]{width:55%}.w-\[58\%\]{width:58%}.w-\[60\%\]{width:60%}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-16{gap:4rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-12{gap:3rem}.gap-3{gap:0.75rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-3xl{border-radius:1.5rem}.rounded{border-radius:0.25rem}.rounded-\[4rem\]{border-radius:4rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226 / var(--tw-border-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-blue-200{--tw-bg-opacity:1;background-color:rgb(191 219 254 / var(--tw-bg-opacity, 1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.p-10{padding:2.5rem}.p-4{padding:1rem}.p-8{padding:2rem}.p-16{padding:4rem}.p-3{padding:0.75rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-16{padding-top:4rem;padding-bottom:4rem}.pb-32{padding-bottom:8rem}.pt-48{padding-top:12rem}.pb-4{padding-bottom:1rem}.pt-32{padding-top:8rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.1\]{line-height:1.1}.leading-relaxed{line-height:1.625}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-widest{letter-spacing:0.1em}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-green-900{--tw-text-opacity:1;color:rgb(20 83 45 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-500{accent-color:#3b82f6}.opacity-0{opacity:0}.opacity-100{opacity:1}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-1000{transition-duration:1000ms}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:text-7xl{font-size:4.5rem;line-height:1}}</style><style>
+  .imageye-selected {
+    outline: 2px solid black !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5) !important;
+  }
+</style><style data-id="immersive-translate-input-injected-css">.immersive-translate-input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.immersive-translate-attach-loading::after {
+  content: " ";
+
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-2000%, -50%);
+  z-index: 100;
+}
+
+.immersive-translate-loading-spinner {
+  vertical-align: middle !important;
+  width: 10px !important;
+  height: 10px !important;
+  display: inline-block !important;
+  margin: 0 4px !important;
+  border: 2px rgba(221, 244, 255, 0.6) solid !important;
+  border-top: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-left: 2px rgba(0, 0, 0, 0.375) solid !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  -webkit-animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+  animation: immersive-translate-loading-animation 0.6s infinite linear !important;
+}
+
+@-webkit-keyframes immersive-translate-loading-animation {
+  from {
+    -webkit-transform: rotate(0deg);
+  }
+
+  to {
+    -webkit-transform: rotate(359deg);
+  }
+}
+
+@keyframes immersive-translate-loading-animation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(359deg);
+  }
+}
+
+.immersive-translate-input-loading {
+  --loading-color: #f78fb6;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: block;
+  margin: 12px auto;
+  position: relative;
+  color: white;
+  left: -100px;
+  box-sizing: border-box;
+  animation: immersiveTranslateShadowRolling 1.5s linear infinite;
+}
+
+@keyframes immersiveTranslateShadowRolling {
+  0% {
+    box-shadow: 0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  12% {
+    box-shadow: 100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  25% {
+    box-shadow: 110px 0 var(--loading-color), 100px 0 var(--loading-color),
+      0px 0 rgba(255, 255, 255, 0), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  36% {
+    box-shadow: 120px 0 var(--loading-color), 110px 0 var(--loading-color),
+      100px 0 var(--loading-color), 0px 0 rgba(255, 255, 255, 0);
+  }
+
+  50% {
+    box-shadow: 130px 0 var(--loading-color), 120px 0 var(--loading-color),
+      110px 0 var(--loading-color), 100px 0 var(--loading-color);
+  }
+
+  62% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color),
+      120px 0 var(--loading-color), 110px 0 var(--loading-color);
+  }
+
+  75% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      130px 0 var(--loading-color), 120px 0 var(--loading-color);
+  }
+
+  87% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 130px 0 var(--loading-color);
+  }
+
+  100% {
+    box-shadow: 200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0),
+      200px 0 rgba(255, 255, 255, 0), 200px 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.immersive-translate-modal {
+  position: fixed;
+  z-index: 2147483647;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0, 0, 0);
+  background-color: rgba(0, 0, 0, 0.4);
+  font-size: 15px;
+}
+
+.immersive-translate-modal-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 40px 24px 24px;
+  border-radius: 12px;
+  width: 350px;
+  font-family: system-ui, -apple-system, "Segoe UI", "Roboto", "Ubuntu",
+    "Cantarell", "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+  position: relative;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-content {
+    margin: 25% auto !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .immersive-translate-modal-content {
+    width: 80vw !important;
+    margin: 20vh auto !important;
+    padding: 20px 12px 12px !important;
+  }
+
+  .immersive-translate-modal-title {
+    font-size: 14px !important;
+  }
+
+  .immersive-translate-modal-body {
+    font-size: 13px !important;
+    max-height: 60vh !important;
+  }
+
+  .immersive-translate-btn {
+    font-size: 13px !important;
+    padding: 8px 16px !important;
+    margin: 0 4px !important;
+  }
+
+  .immersive-translate-modal-footer {
+    gap: 6px !important;
+    margin-top: 16px !important;
+  }
+}
+
+.immersive-translate-modal .immersive-translate-modal-content-in-input {
+  max-width: 500px;
+}
+.immersive-translate-modal-content-in-input .immersive-translate-modal-body {
+  text-align: left;
+  max-height: unset;
+}
+
+.immersive-translate-modal-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.immersive-translate-modal-body {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: #333333;
+  margin-top: 24px;
+}
+
+@media screen and (max-width: 768px) {
+  .immersive-translate-modal-body {
+    max-height: 250px;
+    overflow-y: auto;
+  }
+}
+
+.immersive-translate-close {
+  color: #666666;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.immersive-translate-close:hover,
+.immersive-translate-close:focus {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.immersive-translate-modal-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.immersive-translate-btn {
+  width: fit-content;
+  color: #fff;
+  background-color: #ea4c89;
+  border: none;
+  font-size: 14px;
+  margin: 0 8px;
+  padding: 9px 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.immersive-translate-btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.immersive-translate-btn:hover {
+  background-color: #f082ac;
+}
+.immersive-translate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.immersive-translate-btn:disabled:hover {
+  background-color: #ea4c89;
+}
+
+.immersive-translate-link-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: none;
+  cursor: pointer;
+  height: 30px;
+  line-height: 30px;
+}
+
+.immersive-translate-cancel-btn {
+  /* gray color */
+  background-color: rgb(89, 107, 120);
+}
+
+.immersive-translate-cancel-btn:hover {
+  background-color: hsl(205, 20%, 32%);
+}
+
+.immersive-translate-action-btn {
+  background-color: transparent;
+  color: #ea4c89;
+  border: 1px solid #ea4c89;
+}
+
+.immersive-translate-btn svg {
+  margin-right: 5px;
+}
+
+.immersive-translate-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-primary-link {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+  text-decoration: none;
+  color: #ea4c89;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+}
+
+.immersive-translate-modal input[type="radio"] {
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+.immersive-translate-modal label {
+  cursor: pointer;
+}
+
+.immersive-translate-close-action {
+  position: absolute;
+  top: 2px;
+  right: 0px;
+  cursor: pointer;
+}
+
+.imt-image-status {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 16px !important;
+}
+.imt-image-status img,
+.imt-image-status svg,
+.imt-img-loading {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 0 8px 0 !important;
+  min-height: 28px !important;
+  min-width: 28px !important;
+  position: relative !important;
+}
+.imt-img-loading {
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAMAAACfWMssAAAAtFBMVEUAAAD////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////oK74hAAAAPHRSTlMABBMIDyQXHwyBfFdDMSw+OjXCb+5RG51IvV/k0rOqlGRM6KKMhdvNyZBz9MaupmxpWyj437iYd/yJVNZeuUC7AAACt0lEQVRIx53T2XKiUBCA4QYOiyCbiAsuuGBcYtxiYtT3f6/pbqoYHVFO5r+iivpo6DpAWYpqeoFfr9f90DsYAuRSWkFnPO50OgR9PwiCUFcl2GEcx+N/YBh6pvKaefHlUgZd1zVe0NbYcQjGBfzrPE8Xz8aF+71D8gG6DHFPpc4a7xFiCDuhaWgKgGIJQ3d5IMGDrpS4S5KgpIm+en9f6PlAhKby4JwEIxlYJV9h5k5nee9GoxHJ2IDSNB0dwdad1NAxDJ/uXDHYmebdk4PdbkS58CIVHdYSUHTYYRWOJblWSyu2lmy3KNFVJNBhxcuGW4YBVCbYGRZwIooipHsNqjM4FbgOQqQqSKQQU9V8xmi1QlgHqQQ6DDBvRUVCDirs+EzGDGOQTCATgtYTnbCVLgsVgRE0T1QE0qHCFAht2z6dLvJQs3Lo2FQoDxWNUiBhaP4eRgwNkI+dAjVOA/kUrIDwf3CG8NfNOE0eiFotSuo+rBiq8tD9oY4Qzc6YJw99hl1wzpQvD7ef2M8QgnOGJfJw+EltQc+oX2yn907QB22WZcvlUpd143dqQu+8pCJZuGE4xCuPXJqqcs5sNpsI93Rmzym1k4Npk+oD1SH3/a3LOK/JpUBpWfqNySxWzCfNCUITuDG5dtuphrUJ1myeIE9bIsPiKrfqTai5WZxbhtNphYx6GEIHihyGFTI69lje/rxajdh0s0msZ0zYxyPLhYCb1CyHm9Qsd2H37Y3lugVwL9kNh8Ot8cha6fUNQ8nuXi5z9/ExsAO4zQrb/ev1yrCB7lGyQzgYDGuxq1toDN/JGvN+HyWNHKB7zEoK+PX11e12G431erGYzwmytAWU56fkMHY5JJnDRR2eZji3AwtIcrEV8Cojat/BdQ7XOwGV1e1hDjGGjXbdArm8uJZtCH5MbcctVX8A1WpqumJHwckAAAAASUVORK5CYII=");
+  background-size: 28px 28px;
+  animation: image-loading-rotate 1s linear infinite !important;
+}
+
+.imt-image-status span {
+  color: var(--bg-2, #fff) !important;
+  font-size: 14px !important;
+  line-height: 14px !important;
+  font-weight: 500 !important;
+  font-family: "PingFang SC", Arial, sans-serif !important;
+}
+
+.imt-primary-button {
+  display: flex;
+  padding: 12px 80px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: #ea4c89;
+  color: #fff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 24px;
+  border: none;
+  cursor: pointer;
+}
+
+.imt-retry-text {
+  color: #999;
+  text-align: center;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 21px;
+  cursor: pointer;
+}
+
+.imt-action-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.imt-modal-content-text {
+  text-align: left;
+  color: #333;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@keyframes image-loading-rotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.imt-linear-gradient-text {
+  background: linear-gradient(90deg, #00a6ff 0%, #c369ff 52.4%, #ff4590 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.imt-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imt-linear-black-btn {
+  border-radius: 50px;
+  background: linear-gradient(66deg, #222 19%, #696969 94.25%);
+  height: 48px;
+  width: 100%;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  justify-content: center;
+}
+</style></head>
+<body class="antialiased opacity-0 transition-opacity duration-1000 opacity-100" huaban_pin_injected="true">
+
+    <div id="save-indicator" style="opacity: 0;">数据已自动同步</div>
+
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <span class="text-xs uppercase tracking-[0.3em] font-black text-blue-600">Keep / Strategy</span>
+                <span class="h-4 w-[1px] bg-gray-200"></span>
+                <span class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Positioning Roadmap 2026</span>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="saveAndDownload()" class="text-[10px] bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition font-bold uppercase tracking-widest">永久下载并保存</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto pt-48 pb-32 px-8">
+        
+        <!-- 00. 封面与执行摘要 -->
+        <header class="mb-32">
+            <div class="inline-block bg-blue-50 text-blue-600 px-4 py-1 rounded-full mb-8">
+                <p id="meta-version" class="text-[10px] uppercase tracking-widest font-bold editable" contenteditable="true" data-current-val="Version 1.2 / Interactive Edition">Version 1.2 / Interactive Edition</p>
+            </div>
+            <h1 id="main-title" class="text-6xl md:text-7xl serif mb-12 leading-[1.1] editable" contenteditable="true" data-current-val="Keep 泳装系列&lt;br&gt;深度品牌定位">Keep 泳装系列<br>深度品牌定位</h1>
+            
+            <div class="grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-7">
+                    <p id="exec-summary" class="text-xl text-gray-500 leading-relaxed editable" contenteditable="true" data-current-val="
+                        Keep 泳装定位于“运动表现驱动的生活方式品牌”。我们主张从“穿得舒适”升级到“穿出运动表现”，让每一次入水都是对自律生活的确认。
+                    ">
+                        Keep 泳装定位于“运动表现驱动的生活方式品牌”。我们主张从“穿得舒适”升级到“穿出运动表现”，让每一次入水都是对自律生活的确认。
+                    </p>
+                </div>
+                <div class="md:col-span-5 flex flex-col justify-end text-sm text-gray-400 italic">
+                    * 下方的坐标点均可自由拖动以调整战略重点。
+                </div>
+            </div>
+        </header>
+
+        <!-- 新增：消费者定位分析 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-12 text-center">Section 00 / Consumer Positioning</h2>
+            
+            <!-- 标签页切换 -->
+            <div class="flex gap-4 mb-12 justify-center">
+                <button class="tab-button active" onclick="switchTab('consumer', 'women')">女士泳装</button>
+                <button class="tab-button" onclick="switchTab('consumer', 'men')">男士泳装</button>
+                <button class="tab-button" onclick="switchTab('consumer', 'kids')">儿童泳装</button>
+            </div>
+            
+            <!-- 女士泳装消费者 -->
+            <div id="consumer-women" class="tab-content active">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card p-10 rounded-[2rem] persona-card">
+                        <p class="text-blue-600 font-bold mb-2 text-sm uppercase">18-24岁 / 自我认证</p>
+                        <h3 class="text-2xl serif mb-6">社交展示 + 效率感</h3>
+                        <div class="space-y-4 text-sm text-gray-600">
+                            <div>
+                                <strong class="text-gray-800">核心消费者：</strong>
+                                <p>Keep App活跃用户，年轻白领/学生</p>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800">消费能力：</strong>
+                                <p>中高端（150-200元）</p>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800">购买场景：</strong>
+                                <p>度假、健身、水上活动</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                <strong class="text-blue-800">心理驱动：</strong>
+                                <p class="text-blue-700 text-xs mt-2">追求高效、自律的人设。为"社交价值"付费，渴望在小红书展示"精致的自律感"</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                <strong class="text-blue-800">购买决策链路：</strong>
+                                <p class="text-blue-700 text-xs mt-2">Keep 30天打卡成功 → 小红书搜索 → 追求既能展示自律又能保持时尚度的品牌</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-10 rounded-[2rem] persona-card">
+                        <p class="text-gray-600 font-bold mb-2 text-sm uppercase">25-29岁 / 生活品质</p>
+                        <h3 class="text-2xl serif mb-6">专业感 + 品质升级</h3>
+                        <div class="space-y-4 text-sm text-gray-600">
+                            <div>
+                                <strong class="text-gray-800">核心消费者：</strong>
+                                <p>职场女性，已完成自我证明</p>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800">消费能力：</strong>
+                                <p>中高端（150-200元），价格不是首要因素</p>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800">购买场景：</strong>
+                                <p>度假、定期游泳、水上运动</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <strong class="text-gray-800">心理驱动：</strong>
+                                <p class="text-gray-700 text-xs mt-2">已完成自我认证，追求生活品质升级。为"体验与品质"付费，在乎质感、耐用性与运动表现</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <strong class="text-gray-800">购买决策链路：</strong>
+                                <p class="text-gray-700 text-xs mt-2">旧泳衣变形/褪色 → 搜索专业高质量泳衣 → 对标Nike/迪卡侬高端线</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card p-8 rounded-3xl mt-8 bg-blue-50 border-blue-100">
+                    <h4 class="font-bold mb-6 text-blue-900">女士泳装消费决策因素权重</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <span class="w-32 text-sm font-bold">款式设计</span>
+                            <div class="flex-1 bg-blue-200 h-3 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width: 35%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-blue-600">35%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-32 text-sm font-bold">舒适度</span>
+                            <div class="flex-1 bg-blue-200 h-3 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width: 25%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-blue-600">25%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-32 text-sm font-bold">品牌认知</span>
+                            <div class="flex-1 bg-blue-200 h-3 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width: 20%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-blue-600">20%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-32 text-sm font-bold">价格</span>
+                            <div class="flex-1 bg-blue-200 h-3 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width: 15%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-blue-600">15%</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="w-32 text-sm font-bold">其他</span>
+                            <div class="flex-1 bg-blue-200 h-3 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-full" style="width: 5%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-blue-600">5%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 男士泳装消费者 -->
+            <div id="consumer-men" class="tab-content">
+                <div class="card p-10 rounded-[2rem] persona-card male">
+                    <p class="text-gray-600 font-bold mb-2 text-sm uppercase">20-50岁 / 广泛人群</p>
+                    <h3 class="text-2xl serif mb-6">舒适优先 + 设计感</h3>
+                    <div class="space-y-4 text-sm text-gray-600">
+                        <div>
+                            <strong class="text-gray-800">核心消费者：</strong>
+                            <p>Keep App男性用户、运动爱好者、职场男性</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">消费能力：</strong>
+                            <p>中等（90-100元），价格敏感度相对较高</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">消费频次：</strong>
+                            <p>低频（年1-2次购买）</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">购买场景：</strong>
+                            <p>度假、运动健身、休闲</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <strong class="text-gray-800">消费需求特征：</strong>
+                            <ul class="text-gray-700 text-xs mt-2 space-y-1">
+                                <li>• 功能需求：舒适度、透气性、活动自由度（30%权重）</li>
+                                <li>• 审美需求：简约、运动感、色彩低调（25%权重）</li>
+                                <li>• 心理需求：专业感、运动精神、自信</li>
+                                <li>• 品质需求：耐用性、快干性、贴身舒适</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 儿童泳装消费者 -->
+            <div id="consumer-kids" class="tab-content">
+                <div class="card p-10 rounded-[2rem] persona-card kids">
+                    <p class="text-green-600 font-bold mb-2 text-sm uppercase">3-15岁儿童 / 家长购买决策</p>
+                    <h3 class="text-2xl serif mb-6">安全第一 + 品牌延伸</h3>
+                    <div class="space-y-4 text-sm text-gray-600">
+                        <div>
+                            <strong class="text-gray-800">购买决策者：</strong>
+                            <p>25-45岁的父母，Keep用户优先</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">消费能力：</strong>
+                            <p>中等（69-79元），对儿童产品投入有限</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">消费频次：</strong>
+                            <p>中频（年2-3次，因儿童成长快）</p>
+                        </div>
+                        <div>
+                            <strong class="text-gray-800">购买场景：</strong>
+                            <p>暑假、家庭出游、水上课程</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <strong class="text-green-800">消费决策因素权重：</strong>
+                            <ul class="text-green-700 text-xs mt-2 space-y-1">
+                                <li>• 安全性：35% （防晒、环保面料、无有害物质）</li>
+                                <li>• 舒适度：25% （易穿脱、活动自由）</li>
+                                <li>• 款式设计：20% （可爱、色彩鲜艳、卡通元素）</li>
+                                <li>• 价格：15%</li>
+                                <li>• 品牌认知：5%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05. 战略定位坐标图 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-16 text-center text-blue-600">Section 05 / Strategic Positioning Map</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- 图 1: 市场定位 -->
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-6 editable" id="chart-1-t" contenteditable="true" data-current-val="01. 市场心智：功能表现 vs. 时尚美学">01. 市场心智：功能表现 vs. 时尚美学</h4>
+                    <div class="chart-area" id="chart-container-1">
+                        <div class="axis-h"></div><div class="axis-v"></div>
+                        <span class="axis-label top-4 left-1/2 -translate-x-1/2 editable" id="c1-u" contenteditable="true" data-current-val="美学修饰">美学修饰</span>
+                        <span class="axis-label bottom-4 left-1/2 -translate-x-1/2 editable" id="c1-d" contenteditable="true" data-current-val="休闲娱乐">休闲娱乐</span>
+                        <span class="axis-label left-4 top-1/2 -translate-y-1/2 editable" id="c1-l" contenteditable="true" data-current-val="专业竞技">专业竞技</span>
+                        <span class="axis-label right-4 top-1/2 -translate-y-1/2 editable" id="c1-r" contenteditable="true" data-current-val="运动表现">运动表现</span>
+                        <div class="movable-point" id="point-1" style="top: 43.2143%; left: 62.2247%;"></div>
+                    </div>
+                </div>
+
+                <!-- 图 2: 价格定位 -->
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-6 editable" id="chart-2-t" contenteditable="true" data-current-val="02. 价格矩阵：大众普及 vs. 溢价轻奢">02. 价格矩阵：大众普及 vs. 溢价轻奢</h4>
+                    <div class="chart-area" id="chart-container-2">
+                        <div class="axis-h"></div><div class="axis-v"></div>
+                        <span class="axis-label top-4 left-1/2 -translate-x-1/2 editable" id="c2-u" contenteditable="true" data-current-val="高溢价">高溢价</span>
+                        <span class="axis-label bottom-4 left-1/2 -translate-x-1/2 editable" id="c2-d" contenteditable="true" data-current-val="高性价比">高性价比</span>
+                        <span class="axis-label left-4 top-1/2 -translate-y-1/2 editable" id="c2-l" contenteditable="true" data-current-val="基础款">基础款</span>
+                        <span class="axis-label right-4 top-1/2 -translate-y-1/2 editable" id="c2-r" contenteditable="true" data-current-val="设计引领">设计引领</span>
+                        <div class="movable-point" id="point-2" style="top: 45%; left: 65.0881%;"></div>
+                    </div>
+                </div>
+
+                <!-- 图 3: 风格定位 -->
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-6 editable" id="chart-3-t" contenteditable="true" data-current-val="03. 风格基调：硬朗极简 vs. 繁琐装饰">03. 风格基调：硬朗极简 vs. 繁琐装饰</h4>
+                    <div class="chart-area" id="chart-container-3">
+                        <div class="axis-h"></div><div class="axis-v"></div>
+                        <span class="axis-label top-4 left-1/2 -translate-x-1/2 editable" id="c3-u" contenteditable="true" data-current-val="女性修饰">女性修饰</span>
+                        <span class="axis-label bottom-4 left-1/2 -translate-x-1/2 editable" id="c3-d" contenteditable="true" data-current-val="经典保守">经典保守</span>
+                        <span class="axis-label left-4 top-1/2 -translate-y-1/2 editable" id="c3-l" contenteditable="true" data-current-val="繁美装饰">繁美装饰</span>
+                        <span class="axis-label right-4 top-1/2 -translate-y-1/2 editable" id="c3-r" contenteditable="true" data-current-val="硬朗极简">硬朗极简</span>
+                        <div class="movable-point" id="point-3" style="top: 37.5%; left: 66.1894%;"></div>
+                    </div>
+                </div>
+
+                <!-- 图 4: 人群定位 -->
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-6 editable" id="chart-4-t" contenteditable="true" data-current-val="04. 用户画像：高频自律 vs. 低频随性">04. 用户画像：高频自律 vs. 低频随性</h4>
+                    <div class="chart-area" id="chart-container-4">
+                        <div class="axis-h"></div><div class="axis-v"></div>
+                        <span class="axis-label top-4 left-1/2 -translate-x-1/2 editable" id="c4-u" contenteditable="true" data-current-val="高频自律">高频自律</span>
+                        <span class="axis-label bottom-4 left-1/2 -translate-x-1/2 editable" id="c4-d" contenteditable="true" data-current-val="低频随机">低频随机</span>
+                        <span class="axis-label left-4 top-1/2 -translate-y-1/2 editable" id="c4-l" contenteditable="true" data-current-val="大众潮流">大众潮流</span>
+                        <span class="axis-label right-4 top-1/2 -translate-y-1/2 editable" id="c4-r" contenteditable="true" data-current-val="核心垂类">核心垂类</span>
+                        <div class="movable-point" id="point-4" style="top: 57.3214%; left: 42.7313%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 01. 用户心理映射 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-12 text-center">Section 01 / User Psychology</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card p-10 rounded-[2rem] border-blue-100">
+                    <p class="text-blue-600 font-bold mb-4">18-24岁 / 自我认证</p>
+                    <h3 id="u1-title" class="text-2xl serif mb-6 editable" contenteditable="true" data-current-val="“我是一个坚持运动的人”">“我是一个坚持运动的人”</h3>
+                    <div class="space-y-6 text-sm text-gray-500">
+                        <p id="u1-desc" class="editable" contenteditable="true" data-current-val="&lt;strong&gt;心理驱动：&lt;/strong&gt; 追求高效、自律的人设。她们不是为了显瘦而买，而是为了展示运动成果。为“社交价值”付费。"><strong>心理驱动：</strong> 追求高效、自律的人设。她们不是为了显瘦而买，而是为了展示运动成果。为“社交价值”付费。</p>
+                        <div class="bg-blue-50 p-4 rounded-xl text-blue-800">
+                            <strong>典型决策：</strong> Keep 30天打卡成功 → 小红书搜索"健身博主泳装" → 追求"精致的自律感"。
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-10 rounded-[2rem]">
+                    <p class="text-gray-400 font-bold mb-4">25-29岁 / 生活品质</p>
+                    <h3 id="u2-title" class="text-2xl serif mb-6 editable" contenteditable="true" data-current-val="“从展示到真正的享受”">“从展示到真正的享受”</h3>
+                    <div class="space-y-6 text-sm text-gray-500">
+                        <p id="u2-desc" class="editable" contenteditable="true" data-current-val="&lt;strong&gt;心理驱动：&lt;/strong&gt; 已完成自我证明，开始在乎质感、耐用性与实际运动表现。为“体验与品质”付费。"><strong>心理驱动：</strong> 已完成自我证明，开始在乎质感、耐用性与实际运动表现。为“体验与品质”付费。</p>
+                        <div class="bg-gray-100 p-4 rounded-xl text-gray-800">
+                            <strong>典型决策：</strong> 旧泳衣变形/不适 → 搜索"专业高质量泳衣" → 对标 Nike/迪卡侬高端线。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02. 竞品深度对标 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-12 text-center">Section 02 / Competitive Landscape</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full strategy-table card rounded-3xl">
+                    <thead>
+                        <tr>
+                            <th>维度 Dimension</th>
+                            <th>Pulassi (名媛风)</th>
+                            <th>迪卡侬 (大众功能)</th>
+                            <th>Keep (我们的机会)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">设计风格</td>
+                            <td id="comp-1-1" class="editable" contenteditable="true" data-current-val="快时尚风格">快时尚风格</td>
+                            <td id="comp-1-2" class="editable" contenteditable="true" data-current-val="简洁但老气、廉价感">简洁但老气、廉价感</td>
+                            <td id="comp-1-3" class="editable text-blue-600 font-bold" contenteditable="true" data-current-val="简洁硬朗、高设计感">简洁硬朗、高设计感</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">面料质感</td>
+                            <td id="comp-2-1" class="editable" contenteditable="true" data-current-val="丝滑但易褪色">丝滑但易褪色</td>
+                            <td id="comp-2-2" class="editable" contenteditable="true" data-current-val="耐穿但手感粗糙">耐穿但手感粗糙</td>
+                            <td id="comp-2-3" class="editable text-blue-600 font-bold" contenteditable="true" data-current-val="耐穿+柔软的科学平衡">耐穿+柔软的科学平衡</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">价格定位</td>
+                            <td id="comp-3-1" class="editable" contenteditable="true" data-current-val="120 - 280元">120 - 280元</td>
+                            <td id="comp-3-2" class="editable" contenteditable="true" data-current-val="49 - 120元">49 - 120元</td>
+                            <td id="comp-3-3" class="editable text-blue-600 font-bold" contenteditable="true" data-current-val="150 - 160元">150 - 160元</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">目标消费者</td>
+                            <td id="comp-4-1" class="editable" contenteditable="true" data-current-val="拍照达人、名媛">拍照达人、名媛</td>
+                            <td id="comp-4-2" class="editable" contenteditable="true" data-current-val="游泳小白、家庭">游泳小白、家庭</td>
+                            <td id="comp-4-3" class="editable text-blue-600 font-bold" contenteditable="true" data-current-val="运动自律者、白领">运动自律者、白领</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">核心卖点</td>
+                            <td id="comp-5-1" class="editable" contenteditable="true" data-current-val="视觉修饰、拍照显瘦">视觉修饰、拍照显瘦</td>
+                            <td id="comp-5-2" class="editable" contenteditable="true" data-current-val="廉价、耐用、基础">廉价、耐用、基础</td>
+                            <td id="comp-5-3" class="editable text-blue-600 font-bold" contenteditable="true" data-current-val="运动表现+时尚感">运动表现+时尚感</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-12 grid md:grid-cols-2 gap-8">
+                <div class="card p-10 rounded-3xl bg-blue-50 border-blue-100">
+                    <h4 class="font-bold mb-6 text-blue-900">Keep 的竞争优势</h4>
+                    <ul class="space-y-3 text-sm text-blue-800">
+                        <li class="flex gap-3"><span class="text-lg">✓</span> <span>电商渠道优势：淘系、京东、抖音、App商城四大平台</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✓</span> <span>价格竞争力：150-200元价位段处于优势</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✓</span> <span>款式创新：快速迭代、款式丰富</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✓</span> <span>消费者基础：App商城用户粘度强，认可率高</span></li>
+                    </ul>
+                </div>
+                <div class="card p-10 rounded-3xl bg-red-50 border-red-100">
+                    <h4 class="font-bold mb-6 text-red-900">Keep 的竞争劣势</h4>
+                    <ul class="space-y-3 text-sm text-red-800">
+                        <li class="flex gap-3"><span class="text-lg">✗</span> <span>品牌认知：不如Lining、Speedo等专业品牌</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✗</span> <span>技术积累：功能性不如运动专业品牌</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✗</span> <span>渠道较少：主要依赖B端客户</span></li>
+                        <li class="flex gap-3"><span class="text-lg">✗</span> <span>产品深度：SKU多但单品效率低</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 card p-10 rounded-3xl bg-black text-white">
+                <h4 class="font-bold mb-6 text-lg">Keep 的竞争定位语句</h4>
+                <p class="text-lg italic">
+                    "Keep 泳装：为都市消费者提供时尚、舒适、高性价比的泳装解决方案。不仅是泳衣，更是生活态度的表达。"
+                </p>
+            </div>
+        </section>
+
+        <!-- 新增：价值定位分析 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-12 text-center">Section 02.5 / Value Positioning</h2>
+            
+            <div class="space-y-12">
+                <!-- 功能价值 -->
+                <div class="card p-10 rounded-3xl">
+                    <h3 class="text-2xl serif mb-8">功能价值定位</h3>
+                    <div class="overflow-x-auto">
+                        <table class="value-table">
+                            <thead>
+                                <tr>
+                                    <th>维度</th>
+                                    <th>女士泳装</th>
+                                    <th>男士泳装</th>
+                                    <th>儿童泳装</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold">核心功能</td>
+                                    <td>显身材 + 舒适</td>
+                                    <td>舒适 + 透气</td>
+                                    <td>安全 + 舒适</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">差异化功能</td>
+                                    <td>提升款、修身款</td>
+                                    <td>运动款、休闲款</td>
+                                    <td>防晒款、易穿脱款</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">技术卖点</td>
+                                    <td>高弹面料、防晒、快干</td>
+                                    <td>透气网眼、快干、耐磨</td>
+                                    <td>环保面料、防紫外线、易清洗</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">性能承诺</td>
+                                    <td>穿着8小时不变形</td>
+                                    <td>运动自由度100%</td>
+                                    <td>安全认证、无有害物质</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 情感价值 -->
+                <div class="card p-10 rounded-3xl">
+                    <h3 class="text-2xl serif mb-8">情感价值定位</h3>
+                    <div class="overflow-x-auto">
+                        <table class="value-table">
+                            <thead>
+                                <tr>
+                                    <th>维度</th>
+                                    <th>女士泳装</th>
+                                    <th>男士泳装</th>
+                                    <th>儿童泳装</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold">核心情感</td>
+                                    <td>自信、优雅、放松</td>
+                                    <td>专业、活力、自在</td>
+                                    <td>安心、快乐、陪伴</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">品牌个性</td>
+                                    <td>时尚、贴心、专业</td>
+                                    <td>运动、可靠、简约</td>
+                                    <td>安全、有趣、温暖</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">消费体验</td>
+                                    <td>穿上即显气质</td>
+                                    <td>穿上即可运动</td>
+                                    <td>穿上即可放心玩</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 经济价值 -->
+                <div class="card p-10 rounded-3xl">
+                    <h3 class="text-2xl serif mb-8">经济价值定位</h3>
+                    <div class="overflow-x-auto">
+                        <table class="value-table">
+                            <thead>
+                                <tr>
+                                    <th>维度</th>
+                                    <th>女士泳装</th>
+                                    <th>男士泳装</th>
+                                    <th>儿童泳装</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="font-bold">价格定位</td>
+                                    <td>150-200元</td>
+                                    <td>100-150元</td>
+                                    <td>80-120元</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">价值感</td>
+                                    <td>高品质 = 合理溢价</td>
+                                    <td>性价比 = 实用优先</td>
+                                    <td>安全 = 值得投资</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">消费周期</td>
+                                    <td>年1-2件</td>
+                                    <td>年1-2件</td>
+                                    <td>年2-3件</td>
+                                </tr>
+                                <tr>
+                                    <td class="font-bold">客单价策略</td>
+                                    <td>单品高价</td>
+                                    <td>套装组合</td>
+                                    <td>家庭套装</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新增：产品定位分析 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-12 text-center">Section 03.5 / Product Line Positioning</h2>
+            
+            <div class="space-y-12">
+                <!-- 女士泳装 -->
+                <div class="card p-10 rounded-3xl product-line-card">
+                    <h3 class="text-2xl serif mb-8">女士泳装产品定位</h3>
+                    <div class="mb-8 p-6 bg-blue-50 rounded-lg border border-blue-200">
+                        <p class="font-bold text-blue-900 mb-2">定位主张：</p>
+                        <p class="text-lg italic text-blue-800">"运动表现的视觉化呈现"</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">高端显身材系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 150-200元</p>
+                                <p><strong>销售占比：</strong> 35-40%</p>
+                                <p><strong>目标：</strong> 白领、健身爱好者</p>
+                                <p><strong>卖点：</strong> 穿上显身材，提升气质</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">时尚休闲系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 120-150元</p>
+                                <p><strong>销售占比：</strong> 40-45%</p>
+                                <p><strong>目标：</strong> 年轻女性、度假人群</p>
+                                <p><strong>卖点：</strong> 款式新、色彩全、更时尚</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">运动功能系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 130-170元</p>
+                                <p><strong>销售占比：</strong> 15-20%</p>
+                                <p><strong>目标：</strong> 游泳爱好者、健身达人</p>
+                                <p><strong>卖点：</strong> 专业运动性能</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h4 class="font-bold mb-4">核心卖点</h4>
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li>• <strong>设计感优先于修身感：</strong> 采用Nike/Adidas的简洁、硬朗的设计语言</li>
+                            <li>• <strong>运动表现的可感知性：</strong> 通过侧边剪裁、背部设计等视觉元素，让穿着者在镜子前就能感受到"这是一件为运动设计的泳衣"</li>
+                            <li>• <strong>社交价值与专业度的平衡：</strong> 既要满足18-24岁用户的"社交展示需求"，也要满足25-29岁用户的"专业感需求"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 男士泳装 -->
+                <div class="card p-10 rounded-3xl product-line-card">
+                    <h3 class="text-2xl serif mb-8">男士泳装产品定位</h3>
+                    <div class="mb-8 p-6 bg-gray-50 rounded-lg border border-gray-200">
+                        <p class="font-bold text-gray-900 mb-2">定位主张：</p>
+                        <p class="text-lg italic text-gray-800">"轻运动、重设计"</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">运动竞技系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 100-150元</p>
+                                <p><strong>销售占比：</strong> 30-35%</p>
+                                <p><strong>目标：</strong> 游泳爱好者、运动健身人群</p>
+                                <p><strong>卖点：</strong> 专业运动性能</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">休闲时尚系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 80-120元</p>
+                                <p><strong>销售占比：</strong> 45-50%</p>
+                                <p><strong>目标：</strong> 度假、休闲消费者</p>
+                                <p><strong>卖点：</strong> 舒适百搭、轻松自在</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">套装组合系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 120-180元</p>
+                                <p><strong>销售占比：</strong> 15-20%</p>
+                                <p><strong>目标：</strong> 家庭出游、度假人群</p>
+                                <p><strong>卖点：</strong> 一站式购齐、家庭出游必备</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 儿童泳装 -->
+                <div class="card p-10 rounded-3xl product-line-card">
+                    <h3 class="text-2xl serif mb-8">儿童泳装产品定位</h3>
+                    <div class="mb-8 p-6 bg-green-50 rounded-lg border border-green-200">
+                        <p class="font-bold text-green-900 mb-2">定位主张：</p>
+                        <p class="text-lg italic text-green-800">"安全舒适，品牌延伸"</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-8">
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">基础防护系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 79-110元</p>
+                                <p><strong>销售占比：</strong> 40-45%</p>
+                                <p><strong>目标：</strong> 3-8岁儿童家长</p>
+                                <p><strong>卖点：</strong> 安全防护、家长放心</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">自研IP系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 89-120元</p>
+                                <p><strong>销售占比：</strong> 40-45%</p>
+                                <p><strong>目标：</strong> 3-12岁儿童、年轻家长</p>
+                                <p><strong>卖点：</strong> 可爱有趣、儿童喜爱</p>
+                            </div>
+                        </div>
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <h4 class="font-bold mb-3 text-sm">运动功能系列</h4>
+                            <div class="space-y-2 text-xs text-gray-600">
+                                <p><strong>价格：</strong> 90-150元</p>
+                                <p><strong>销售占比：</strong> 15-20%</p>
+                                <p><strong>目标：</strong> 8-15岁儿童、游泳学员</p>
+                                <p><strong>卖点：</strong> 专业运动、成长陪伴</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03. 运动表现的四个维度 -->
+        <section class="mb-48">
+            <h2 class="data-tag mb-16 text-center">Section 04 / Performance DNA - Detailed</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="card p-8 rounded-3xl">
+                    <div class="text-4xl serif italic text-blue-600 mb-4">01</div>
+                    <h4 class="font-bold uppercase text-sm mb-4">无位移感</h4>
+                    <p class="text-xs text-gray-600 mb-4">Zero Shift: 消费者在游泳时，泳衣不会因为水流或身体运动而产生位移。</p>
+                    <div class="bg-blue-50 p-3 rounded text-xs text-blue-800">
+                        <strong>设计实现：</strong> 合理的肩部与后背扣带设计，贴身但不紧绷的腰部设计，合理的长度设计
+                    </div>
+                </div>
+                <div class="card p-8 rounded-3xl">
+                    <div class="text-4xl serif italic text-blue-600 mb-4">02</div>
+                    <h4 class="font-bold uppercase text-sm mb-4">自由活动</h4>
+                    <p class="text-xs text-gray-600 mb-4">Full Range of Motion: 消费者在游泳时，泳衣不会限制身体的活动范围。</p>
+                    <div class="bg-blue-50 p-3 rounded text-xs text-blue-800">
+                        <strong>设计实现：</strong> 肩部和背部设计确保手臂自由摆动，高弹面料，合理的腿部长度
+                    </div>
+                </div>
+                <div class="card p-8 rounded-3xl">
+                    <div class="text-4xl serif italic text-blue-600 mb-4">03</div>
+                    <h4 class="font-bold uppercase text-sm mb-4">快速干爽</h4>
+                    <p class="text-xs text-gray-600 mb-4">Quick Dry: 消费者在游泳后，泳衣能够快速干燥，不会长时间湿漉漉地贴在身上。</p>
+                    <div class="bg-blue-50 p-3 rounded text-xs text-blue-800">
+                        <strong>面料特性：</strong> 采用高弹性面料（如LYCRA），快速排水，吸水性适中
+                    </div>
+                </div>
+                <div class="card p-8 rounded-3xl">
+                    <div class="text-4xl serif italic text-blue-600 mb-4">04</div>
+                    <h4 class="font-bold uppercase text-sm mb-4">极致耐穿</h4>
+                    <p class="text-xs text-gray-600 mb-4">Durability: 消费者在长期使用过程中，泳衣不会褪色、变形或起球。</p>
+                    <div class="bg-blue-50 p-3 rounded text-xs text-blue-800">
+                        <strong>工艺保证：</strong> 采用抗氯面料，高质量缝线和工艺，结构稳定性强
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04. 货盘矩阵 -->
+        <section class="mb-48 border-t border-gray-100 pt-32">
+            <h2 class="data-tag mb-16 text-center">Section 05 / Product Matrix</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-8">女士连体线</h4>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-baseline"><span class="text-2xl serif">￥159</span><span class="text-[10px] text-gray-400">零售价</span></div>
+                        <div class="w-full bg-blue-100 h-1 rounded-full"><div class="bg-blue-600 h-1 w-[60%]"></div></div>
+                    </div>
+                    <ul id="p-w-list" class="text-[11px] space-y-3 text-gray-500 editable" contenteditable="true" data-current-val="
+                        &lt;li&gt;• 首发: 基础款 (50%)&lt;/li&gt;
+                        &lt;li&gt;• 设计: 露背、细肩带&lt;/li&gt;
+                        &lt;li&gt;• 目标: 轻奢极简运动风格/时尚性运动风格&lt;/li&gt;
+                    ">
+                        <li>• 首发: 基础款 (50%)</li>
+                        <li>• 设计: 露背、细肩带</li>
+                        <li>• 目标: 轻奢极简运动风格/时尚性运动风格</li>
+                    </ul>
+                </div>
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-8">男士泳裤线</h4>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-baseline"><span class="text-2xl serif">￥99</span><span class="text-[10px] text-gray-400">零售价</span></div>
+                        <div class="w-full bg-gray-200 h-1 rounded-full"><div class="bg-gray-800 h-1 w-[58%]"></div></div>
+                    </div>
+                    <ul id="p-m-list" class="text-[11px] space-y-3 text-gray-500 editable" contenteditable="true" data-current-val="
+                        &lt;li&gt;• 风格: 现代贴身裁剪&lt;/li&gt;
+                        &lt;li&gt;• 特征: 重设计、运动&lt;/li&gt;
+                        &lt;li&gt;• 目标: 在基本款上进行升级&lt;/li&gt;
+                    ">
+                        <li>• 风格: 现代贴身裁剪</li>
+                        <li>• 特征: 重设计、运动</li>
+                        <li>• 目标: 在基本款上进行升级</li>
+                    </ul>
+                </div>
+                <div class="card p-8 rounded-3xl">
+                    <h4 class="text-sm font-bold mb-8">儿童系列</h4>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between items-baseline"><span class="text-2xl serif">￥79</span><span class="text-[10px] text-gray-400">零售价</span></div>
+                        <div class="w-full bg-green-100 h-1 rounded-full"><div class="bg-green-600 h-1 w-[55%]"></div></div>
+                    </div>
+                    <ul id="p-k-list" class="text-[11px] space-y-3 text-gray-500 editable" contenteditable="true" data-current-val="
+                        &lt;li&gt;• 特征: 安全、可爱、舒适&lt;/li&gt;
+                        &lt;li&gt;• 触发点: IP设计&lt;/li&gt;
+                        &lt;li&gt;• 目标: 家庭消费者&lt;/li&gt;
+                    ">
+                        <li>• 特征: 安全、可爱、舒适</li>
+                        <li>• 触发点: IP设计</li>
+                        <li>• 目标: 家庭消费者</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06. 执行清单 -->
+        <section class="mb-24 bg-black text-white p-16 rounded-[4rem]">
+            <h2 class="text-3xl serif mb-12">执行清单 / Execution Checklist</h2>
+            <div class="grid md:grid-cols-2 gap-16">
+                <ul class="space-y-6">
+                    <li class="flex items-center gap-4 border-b border-gray-800 pb-4">
+                        <input type="checkbox" checked="" class="accent-blue-500">
+                        <span id="check-1" class="editable text-sm" contenteditable="true" data-current-val="完成三线产品设计稿 (女士、男士、儿童)">完成三线产品设计稿 (女士、男士、儿童)</span>
+                    </li>
+                    <li class="flex items-center gap-4 border-b border-gray-800 pb-4">
+                        <input type="checkbox" class="accent-blue-500">
+                        <span id="check-2" class="editable text-sm" contenteditable="true" data-current-val="确定核心面料供应商">确定核心面料供应商</span>
+                    </li>
+                </ul>
+                <ul class="space-y-6">
+                    <li class="flex items-center gap-4 border-b border-gray-800 pb-4">
+                        <input type="checkbox" class="accent-blue-500">
+                        <span id="check-3" class="editable text-sm" contenteditable="true" data-current-val="启动 100 名核心用户试穿招募">启动 100 名核心用户试穿招募</span>
+                    </li>
+                    <li class="flex items-center gap-4 border-b border-gray-800 pb-4">
+                        <input type="checkbox" class="accent-blue-500">
+                        <span id="check-4" class="editable text-sm" contenteditable="true" data-current-val="建立 30天 售后支持体系">建立 30天 售后支持体系</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-8 py-16 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-8 text-gray-400 text-[10px] tracking-widest uppercase font-bold">
+        <div class="flex items-center gap-4">
+            <span>Confidential Strategic Report / Enhanced Edition with Full Consumer Insights</span>
+        </div>
+        <div class="flex gap-8">
+            <a href="#" class="hover:text-blue-600 transition">Strategy</a>
+            <a href="#" class="hover:text-blue-600 transition">Market Data</a>
+        </div>
+    </footer>
+
+    <script>
+        // 标签页切换功能
+        function switchTab(section, tab) {
+            // 隐藏所有标签内容
+            document.querySelectorAll(`#${section}-women, #${section}-men, #${section}-kids`).forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            // 移除所有按钮的active类
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // 显示选中的标签内容
+            const activeContent = document.getElementById(`${section}-${tab}`);
+            if (activeContent) {
+                activeContent.classList.add('active');
+            }
+            
+            // 激活点击的按钮
+            event.target.classList.add('active');
+        }
+
+        // 初始化：加载暂存数据（包含坐标）
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedData = JSON.parse(localStorage.getItem('keep_report_interactive_save') || '{}');
+            Object.keys(savedData).forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                
+                // 如果是坐标点，还原其 style
+                if (el.classList.contains('movable-point')) {
+                    el.style.top = savedData[id].top;
+                    el.style.left = savedData[id].left;
+                } else {
+                    el.innerHTML = savedData[id];
+                }
+            });
+            document.body.classList.add('opacity-100');
+            initDraggablePoints();
+        });
+
+        // 核心：实时同步逻辑
+        const saveIndicator = document.getElementById('save-indicator');
+        function syncData() {
+            const data = {};
+            // 保存所有可编辑内容
+            document.querySelectorAll('.editable').forEach(el => {
+                data[el.id] = el.innerHTML;
+            });
+            // 保存所有坐标点位置
+            document.querySelectorAll('.movable-point').forEach(el => {
+                data[el.id] = { top: el.style.top, left: el.style.left };
+            });
+            localStorage.setItem('keep_report_interactive_save', JSON.stringify(data));
+            
+            saveIndicator.style.opacity = '1';
+            setTimeout(() => { saveIndicator.style.opacity = '0'; }, 1000);
+        }
+
+        document.querySelectorAll('.editable').forEach(el => {
+            el.addEventListener('input', syncData);
+        });
+
+        // 拖拽功能实现
+        function initDraggablePoints() {
+            document.querySelectorAll('.movable-point').forEach(point => {
+                let isDragging = false;
+                const container = point.parentElement;
+
+                const startDrag = (e) => {
+                    isDragging = true;
+                    e.preventDefault();
+                };
+
+                const onDrag = (e) => {
+                    if (!isDragging) return;
+                    const rect = container.getBoundingClientRect();
+                    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+                    let x = ((clientX - rect.left) / rect.width) * 100;
+                    let y = ((clientY - rect.top) / rect.height) * 100;
+
+                    // 限制范围在 10% 到 90% 之间，防止跑出坐标轴
+                    x = Math.max(10, Math.min(90, x));
+                    y = Math.max(10, Math.min(90, y));
+
+                    point.style.left = `${x}%`;
+                    point.style.top = `${y}%`;
+                };
+
+                const stopDrag = () => {
+                    if (isDragging) {
+                        isDragging = false;
+                        syncData(); // 拖拽结束时保存
+                    }
+                };
+
+                point.addEventListener('mousedown', startDrag);
+                point.addEventListener('touchstart', startDrag);
+                window.addEventListener('mousemove', onDrag);
+                window.addEventListener('touchmove', onDrag);
+                window.addEventListener('mouseup', stopDrag);
+                window.addEventListener('touchend', stopDrag);
+            });
+        }
+
+        // 导出功能
+        function saveAndDownload() {
+            // 将暂存内容固化到源码标签属性中（用于下次加载）
+            document.querySelectorAll('.editable').forEach(el => {
+                el.setAttribute('data-current-val', el.innerHTML);
+            });
+            // 坐标点位置已经通过 style 属性内联在标签里了，直接 clone 即可保持
+
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Keep泳装深度品牌定位报告_增强版.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+
+
+<div class="insta-popup" style="display: none;">Download with Spector</div></body><chatgpt-sidebar data-gpts-theme="light"></chatgpt-sidebar><div id="immersive-translate-popup" style="all: initial"></div></html>
